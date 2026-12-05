@@ -1,0 +1,44 @@
+import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
+import { User } from "./user.entity.js";
+import { Genre } from "./genre.entity.js";
+
+@Entity()
+export class Track {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column()
+    title: string;
+
+    @Column()
+    artist: string;
+
+    @Column()
+    releaseYear: number;
+
+    @Column()
+    durationSeconds: number;
+
+    @Column({ type: "varchar", nullable: true })
+    album: string | null
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @ManyToMany(() => User, (user) => user.playlist)
+    inPlayListsOf: User[];
+
+    @ManyToMany(() => Genre, (genres) => genres.tracks)
+    @JoinTable({
+        name: "tracks_genres_genre",
+        joinColumn: {
+            name: "trackId",
+            referencedColumnName: "id"
+        },
+        inverseJoinColumn: {
+            name: "genreId",
+            referencedColumnName: "id"
+        }
+    })
+    genres: Genre[]
+}

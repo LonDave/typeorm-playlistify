@@ -1,0 +1,30 @@
+{
+  "name": "es-uno",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --loader ts-node/esm src/index.ts",
+    "seed": "node --loader ts-node/esm src/seed/seed.ts",
+    "typeorm": "typeorm-ts-node-esm",
+    "migration:run": "typeorm-ts-node-esm migration:run -d src/config/typeorm.conf.ts",
+    "migration:revert": "typeorm-ts-node-esm migration:revert -d src/config/typeorm.conf.ts",
+    "migration:show": "typeorm-ts-node-esm migration:show -d src/config/typeorm.conf.ts",
+    "migration:generate": "typeorm-ts-node-esm migration:generate -d src/config/typeorm.conf.ts",
+    "migration:create": "typeorm migration:create"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
