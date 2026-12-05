@@ -30,7 +30,7 @@ export class Track {
     @DeleteDateColumn({ type: "date", nullable: true })
     deletedAt: Date | null;
 
-    @VirtualColumn({
+    /*
         type: "real",                           //-> indica il tipo del risultato
         query: (alias) => `                     //-> effettua una query con "alias"
         SELECT AVG(r."score")                   //-> calcola la media dei voti
@@ -38,6 +38,16 @@ export class Track {
         JOIN "user" u ON u."id" = r.userId"     //-> collega ogni rating all'user
         WHERE r."trackId" = ${alias}."id"       //-> tiene solo i voti della track che si legge dall'alias
         AND u."deletedAt" IS NULL               //-> esclude i voti cancellati e se una track non ha voti può tornare null
+        `
+    */
+    @VirtualColumn({
+        type: "real",
+        query: (alias) => `                     
+        SELECT AVG(r."score")                   
+        FROM "rating" r                         
+        JOIN "user" u ON u."id" = r."userId"     
+        WHERE r."trackId" = ${alias}."id"      
+        AND u."deletedAt" IS NULL               
         `
     })
     averageScore: number | null;
