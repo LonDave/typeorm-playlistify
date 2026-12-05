@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Track } from "./track.entity.js";
 import { Rating } from "./rating.entity.js";
 
@@ -27,6 +27,9 @@ export class User {
 
     @CreateDateColumn()
     createdAt: Date;
+
+    @DeleteDateColumn({ type: "date", nullable: true })
+    deletedAt: Date | null;
 
     @ManyToMany(() => Track, (track) => track.inPlayListsOf)
     @JoinTable({
