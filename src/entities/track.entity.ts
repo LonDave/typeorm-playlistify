@@ -1,8 +1,9 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { User } from "./user.entity.js";
 import { Genre } from "./genre.entity.js";
 import { Rating } from "./rating.entity.js";
 
+@Index("IDX_track_release_year_title", ["releaseYear", "title"])
 @Entity()
 export class Track {
     @PrimaryGeneratedColumn()

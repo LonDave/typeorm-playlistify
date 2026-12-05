@@ -1,10 +1,11 @@
-import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
 import type { Relation } from "typeorm";
 import { User } from "./user.entity.js";
 import { Track } from "./track.entity.js";
 
 @Unique("UQ_rating_user_tracks", ["user", "tracks"])
 @Check("CHK_rating_score", "typeof(score) = 'integer' AND score >=1 AND score <=5")
+@Index("IDX_rating_track", ["tracks"])
 @Entity()
 export class Rating {
     @PrimaryGeneratedColumn()
@@ -35,4 +36,10 @@ export class Rating {
     })
     @JoinColumn({ name: "trackId" })
     tracks: Relation<Track>
+
+    @RelationId((rating: Rating) => rating.user)
+    readonly userId: number;
+
+    @RelationId((rating: Rating) => rating.tracks)
+    readonly tracksId: number;
 }
