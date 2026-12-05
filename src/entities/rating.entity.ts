@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn, VersionColumn } from "typeorm";
 import type { Relation } from "typeorm";
 import { User } from "./user.entity.js";
 import { Track } from "./track.entity.js";
@@ -22,6 +22,9 @@ export class Rating {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @VersionColumn()
+    version: number;
 
     @ManyToOne(() => User, user => user.ratings, {
         nullable: false,
