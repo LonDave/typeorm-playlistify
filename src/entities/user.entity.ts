@@ -1,9 +1,9 @@
-import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Track } from "./track.entity.js";
+import { Rating } from "./rating.entity.js";
 
 @Entity()
 export class User {
-
     @PrimaryGeneratedColumn()
     id: number;
 
@@ -41,4 +41,7 @@ export class User {
         }
     })
     playlist: Track[];
+
+    @OneToMany(() => Rating, rating => rating.user)
+    ratings: Rating[];
 }
