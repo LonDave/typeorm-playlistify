@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn, VirtualColumn } from "typeorm";
 import { User } from "./user.entity.js";
 import { Genre } from "./genre.entity.js";
 import { Rating } from "./rating.entity.js";
@@ -29,6 +29,18 @@ export class Track {
 
     @DeleteDateColumn({ type: "date", nullable: true })
     deletedAt: Date | null;
+
+    @VirtualColumn({
+        type: "real",                           //-> indica il tipo del risultato
+        query: (alias) => `                     //-> effettua una query con "alias"
+        SELECT AVG(r."score")                   //-> calcola la media dei voti
+        FROM "rating" r                         //-> prende i valori dalla tabella rating chiamandola r
+        JOIN "user" u ON u."id" = r.userId"     //-> collega ogni rating all'user
+        WHERE r."trackId" = ${alias}."id"       //-> tiene solo i voti della track che si legge dall'alias
+        AND u."deletedAt" IS NULL               //-> esclude i voti cancellati e se una track non ha voti può tornare null
+        `
+    })
+    averageScore: number | null;
 
     @ManyToMany(() => User, (user) => user.playlist)
     inPlayListsOf: User[];
