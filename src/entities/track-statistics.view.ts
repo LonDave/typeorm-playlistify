@@ -1,7 +1,10 @@
 import { ViewColumn, ViewEntity } from "typeorm";
 
 /*
-    COALESCE restituisce il primo valore NOT NULL
+    COALESCE restituisce il primo valore NOT NULL;
+    I valori "AS ..." devono combaciare ai nomi delle @ViewColumn
+    "LEFT JOIN" tutte le righe della tabella di sinistra e solo le righe corrispondenti della tabella di destra,
+    ove non presenti a destra inserisce "NULL" 
 */
 
 @ViewEntity({
